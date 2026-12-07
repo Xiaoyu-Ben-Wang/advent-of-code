@@ -26,7 +26,7 @@ def partTwo(f: TextIOWrapper):
         counter[n] = cnt
         if n not in nums:
             nums.append(n)
-    
+
     top3 = list(sorted(nums, key=lambda x: counter[x]))[:3]
     return top3[0]*top3[1]*top3[2]
 

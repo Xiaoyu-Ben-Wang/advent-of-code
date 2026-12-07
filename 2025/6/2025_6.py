@@ -19,33 +19,39 @@ def partOne(f: TextIOWrapper):
 
 
 def partTwo(f: TextIOWrapper):
-    def transpose(grid):
-        print(grid)
-        new_grid = [[] for _ in range(len(grid[0]))]
-        print(new_grid)
-        for row in range(len(grid)):
-            for col in range(len(grid[row])):
-                print(new_grid[col])
-                new_grid[col].append(grid[row][col])
-        return new_grid
+    lines = f.read().split('\n')
+    longest = max(len(l) for l in lines)
+    lines = [l.ljust(longest) for l in lines]
 
-    inp = [[c for c in line] for line in f.read().split('\n')]
-    new_inp = transpose(inp)
-    print(new_inp)
+    stack = [0]
+    ans = 0
+    for col in range(longest-1, -1, -1):
+        is_spacer = True
+        ran = False
+        for row in range(len(lines)):
+            if lines[row][col].isdigit():
+                is_spacer = False
+                stack[0] = stack[0]*10+int(lines[row][col])
 
-    grid = [line.split() for line in f.read().split('\n')]
-    grid.reverse()
-
-    answers = [0 if op == '+' else 1 for op in grid[0]]
-    ops = [op for op in grid[0]]
-
-    for row in range(1, len(grid)):
-        for col in range(len(grid[row])):
-            if ops[col] == '+':
-                answers[col] += int(grid[row][col])
-            elif ops[col] == '*':
-                answers[col] *= int(grid[row][col])
-    return sum(answers)
+            elif lines[row][col] == "*":
+                is_spacer = False
+                m = 1
+                for n in stack:
+                    m *= n
+                ans += m
+                stack = [0]
+                ran = True
+            elif lines[row][col] == "+":
+                is_spacer = False
+                m = 0
+                for n in stack:
+                    m += n
+                ans += m
+                stack = [0]
+                ran = True
+        if not ran and not is_spacer:
+            stack.insert(0, 0)
+    return ans
 
 
 if __name__ == '__main__':

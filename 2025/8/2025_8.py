@@ -1,3 +1,4 @@
+import heapq
 from io import TextIOWrapper
 from timeit import default_timer as timer
 from datetime import timedelta
@@ -54,23 +55,30 @@ def partTwo(f: TextIOWrapper):
     junctions = [(int(n[0]), int(n[1]), int(n[2])) for n in [_.split(',') for _ in f.readlines()]]
 
     distances = dict()
+    all_distances = dict()
     for i in range(len(junctions)-1):
+        p1 = junctions[i]
+        distances[p1] = []
         for j in range(i+1, len(junctions)):
-            p1 = junctions[i]
             p2 = junctions[j]
             key = tuple(sorted([p1, p2]))
-            distances[key] = get_distance(p1, p2)
-    sorted_distances = list(distances.items())
+            heapq.heappush(distances[p1], (get_distance(p1, p2), key))
+            all_distances[key] = get_distance(p1, p2)
+    sorted_distances = list(all_distances.items())
     sorted_distances.sort(key=lambda x: x[1])
 
-    edges = [arr[0] for arr in sorted_distances]
-    everything_circuit = set()
-    circuit_map = dict()
+    valid_edges = []
+    connected_points = set()
+    j1, j2 = sorted_distances[0][0]
+    connected_points.add(j1)
+    connected_points.add(j2)
 
-    for edge in edges:
-        a, b = edge
-        circuit_map[a] = circuit_map.get(a, set()).union({b})
-        circuit_map[b] = circuit_map.get(b, set()).union({a})
+    valid_edges = list(set(distances[j1] + distances[j2]))
+    heapq.heapify(valid_edges)
+
+    while True:
+
+
 
 
 if __name__ == '__main__':
