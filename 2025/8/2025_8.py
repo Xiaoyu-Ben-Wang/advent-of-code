@@ -56,10 +56,12 @@ def partTwo(f: TextIOWrapper):
 
     distances = dict()
     all_distances = dict()
-    for i in range(len(junctions)-1):
+    for i in range(len(junctions)):
         p1 = junctions[i]
         distances[p1] = []
-        for j in range(i+1, len(junctions)):
+        for j in range(len(junctions)):
+            if (i == j):
+                continue
             p2 = junctions[j]
             key = tuple(sorted([p1, p2]))
             heapq.heappush(distances[p1], (get_distance(p1, p2), key))
@@ -67,16 +69,44 @@ def partTwo(f: TextIOWrapper):
     sorted_distances = list(all_distances.items())
     sorted_distances.sort(key=lambda x: x[1])
 
-    valid_edges = []
-    connected_points = set()
-    j1, j2 = sorted_distances[0][0]
-    connected_points.add(j1)
-    connected_points.add(j2)
+    graph = dict()
 
-    valid_edges = list(set(distances[j1] + distances[j2]))
-    heapq.heapify(valid_edges)
+    # valid_edges = []
+    # connected_points = set()
+    # j1, j2 = sorted_distances[0][0]
+    # connected_points.add(j1)
+    # connected_points.add(j2)
 
-    while True:
+    # valid_edges = list(set(distances[j1] + distances[j2]))
+
+    # heapq.heapify(valid_edges)
+
+    # while True:
+    #     next_edge = heapq.heappop(valid_edges)
+    #     next_j1, next_j2 = next_edge[1]
+
+    #     if next_j1 in connected_points and next_j2 in connected_points:
+    #         continue
+
+    #     if next_j1 not in connected_points and next_j2 not in connected_points:
+    #         return "yo we fucked up"
+
+    #     if next_j1 not in connected_points:
+    #         valid_edges.extend(filter(lambda x: x[1][0] not in connected_points and x[1]
+    #                            [1] not in connected_points, distances[next_j1]))
+    #         valid_edges = list(set(valid_edges))
+    #     if next_j2 not in connected_points:
+    #         valid_edges.extend(filter(lambda x: x[1][0] not in connected_points and x[1]
+    #                            [1] not in connected_points, distances[next_j2]))
+    #         valid_edges = list(set(valid_edges))
+    #     connected_points.add(next_j1)
+    #     connected_points.add(next_j2)
+    #     heapq.heapify(valid_edges)
+    #     if len(connected_points) == len(junctions):
+    #         return next_j1[0]*next_j2[0]
+
+
+
 
 
 
@@ -90,6 +120,6 @@ if __name__ == '__main__':
 
         f.seek(0)
         start = timer()
-        ans = partTwo(f)
+        ans = partTwo_2(f)
         end = timer()
         print(f'Part 2 [{timedelta(seconds=end-start)}]: {ans}')

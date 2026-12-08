@@ -80,7 +80,7 @@ def partTwo(f: TextIOWrapper):
             if start in locations and end in locations:
                 x1, y1 = locations[start]
                 x2, y2 = locations[end]
-                l = (x1+x2)//2, (y1+y2)//2
+                l = (x1+x2)/2, (y1+y2)/2
                 locations[mid] = l
                 return l
             elif start in locations and mid in locations:
